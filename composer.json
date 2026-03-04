@@ -1,0 +1,59 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "eugendev/laravel-dynamic-vite",
+    "description": "Zero-downtime, PHP-cache-busting Vite asset management for Laravel — timestamped build directories that force manifest invalidation after every deployment, with multi-app web root support.",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "vite",
+        "assets",
+        "deployment",
+        "cache-busting",
+        "manifest",
+        "multi-app"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Eugen Ionita",
+            "email": "contact@eugendev.co.uk",
+            "homepage": "https://github.com/M4tryxXx",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^2.0|^3.0",
+        "orchestra/testbench": "^8.0|^9.0|^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Eugendev\\LaravelDynamicVite\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Eugendev\\LaravelDynamicVite\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Eugendev\\LaravelDynamicVite\\DynamicViteServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

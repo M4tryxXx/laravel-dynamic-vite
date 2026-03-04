@@ -1,0 +1,21 @@
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+// Each build gets a unique directory name — this is what forces PHP to
+// invalidate its cached manifest.json and serve fresh assets after deployment.
+const buildId = Date.now();
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                // add more entrypoints here
+            ],
+            refresh: true,
+            // ↓ This single line is the key — generates public/laravel-build-{timestamp}/
+            buildDirectory: `laravel-build-${buildId}`,
+        }),
+    ],
+});
